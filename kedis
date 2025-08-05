@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pixel Hello Kitty</title>
+<style>
+  body {
+    margin: 0; 
+    height: 100vh;
+    background: linear-gradient(135deg, #ffc0cb, #ff69b4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-direction: column;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  #message {
+    color: #9b0044;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    user-select: none;
+    text-align: center;
+    text-shadow: 1px 1px 2px #fff3f7;
+  }
+  #kitty {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    image-rendering: pixelated;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+  }
+  .head {
+    position: relative;
+    width: 200px;
+    height: 180px;
+    background: white;
+    border-radius: 100px 100px 90px 90px;
+    box-shadow: 0 0 0 10px #f4f1ec;
+  }
+  .ear {
+    position: absolute;
+    top: 10px;
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    border: 10px solid #f4f1ec;
+    box-sizing: border-box;
+  }
+  .ear.left {
+    left: 10px;
+    transform: rotate(-15deg);
+  }
+  .ear.right {
+    right: 10px;
+    transform: rotate(15deg);
+  }
+  .eye {
+    position: absolute;
+    top: 90px;
+    width: 25px;
+    height: 30px;
+    background: black;
+    border-radius: 15px;
+    animation: blink 5s infinite;
+  }
+  .eye.left {
+    left: 50px;
+  }
+  .eye.right {
+    right: 50px;
+  }
+  @keyframes blink {
+    0%, 10%, 100% { height: 30px; }
+    5% { height: 5px; }
+  }
+  .nose {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 12px;
+    background: #f4a1a1;
+    border-radius: 12px 12px 8px 8px;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .sneeze {
+    animation: sneezeAnim 0.5s forwards;
+  }
+  @keyframes sneezeAnim {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+    100% { transform: translateX(-50%) translateY(0); }
+  }
+
+  /* Responsive ayarlar */
+  @media (max-width: 480px) {
+    #message {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    #kitty {
+      width: 150px;
+      height: 150px;
+    }
+    .head {
+      width: 150px;
+      height: 135px;
+      box-shadow: 0 0 0 7px #f4f1ec;
+      border-radius: 75px 75px 67px 67px;
+    }
+    .ear {
+      width: 40px;
+      height: 40px;
+      border-width: 7px;
+      top: 8px;
+    }
+    .ear.left {
+      left: 8px;
+      transform: rotate(-15deg);
+    }
+    .ear.right {
+      right: 8px;
+      transform: rotate(15deg);
+    }
+    .eye {
+      top: 70px;
+      width: 18px;
+      height: 22px;
+      border-radius: 11px;
+    }
+    .eye.left {
+      left: 38px;
+    }
+    .eye.right {
+      right: 38px;
+    }
+    .nose {
+      top: 95px;
+      width: 15px;
+      height: 9px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="message">BURNUMA DOKUNMAYA ÇALIŞ :3</div>
+  <div id="kitty">
+    <div class="head">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="nose"></div>
+    </div>
+  </div>
+
+<script>
+  const kitty = document.getElementById('kitty');
+  const nose = kitty.querySelector('.nose');
+
+  document.addEventListener('mousemove', e => {
+    const rect = kitty.getBoundingClientRect();
+    const kittyCenterX = rect.left + rect.width / 2;
+    const kittyCenterY = rect.top + rect.height / 2;
+    const angle = Math.atan2(e.clientY - kittyCenterY, e.clientX - kittyCenterX);
+    const degree = angle * 180 / Math.PI;
+    kitty.style.transform = `rotate(${degree}deg)`;
+  });
+
+  nose.addEventListener('click', () => {
+    nose.classList.add('sneeze');
+    setTimeout(() => {
+      nose.classList.remove('sneeze');
+    }, 600);
+  });
+</script>
+</body>
+</html>
